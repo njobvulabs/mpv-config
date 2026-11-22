@@ -15,6 +15,8 @@ set -e
 
 MPV_DIR="${HOME}/.config/mpv"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BIN_DIR="${HOME}/.local/bin"
+APPLICATIONS_DIR="${HOME}/.local/share/applications"
 
 echo "=== MPV Config Installer ==="
 echo ""
@@ -42,6 +44,57 @@ else
     echo "Files already in ${MPV_DIR} (running from clone location)."
 fi
 
+mkdir -p "$BIN_DIR" "$APPLICATIONS_DIR"
+
+if [ -f "$SCRIPT_DIR/bin/mpv-single" ] && [ ! -f "$BIN_DIR/mpv-single" ]; then
+    install -m 755 "$SCRIPT_DIR/bin/mpv-single" "$BIN_DIR/mpv-single"
+fi
+
+if [ -f "$SCRIPT_DIR/mpv.desktop" ] && [ ! -f "$APPLICATIONS_DIR/mpv.desktop" ]; then
+    install -m 644 "$SCRIPT_DIR/mpv.desktop" "$APPLICATIONS_DIR/mpv.desktop"
+fi
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database "$APPLICATIONS_DIR" 2>/dev/null || true
+fi
+
+if command -v xdg-mime >/dev/null 2>&1 && [ -f "$APPLICATIONS_DIR/mpv.desktop" ]; then
+    MIME_TYPES="$(grep '^MimeType=' "$APPLICATIONS_DIR/mpv.desktop" | cut -d= -f2 | tr ';' ' ')"
+    if [ -f "$HOME/.config/mimeapps.list" ]; then
+        EXTRA_MIME_TYPES="$(awk -F= '/^\[Default Applications\]/{section=1; next} /^\[/{section=0} section && /^(audio|video)\// {print $1}' "$HOME/.config/mimeapps.list" | tr '\n' ' ')"
+        MIME_TYPES="$MIME_TYPES $EXTRA_MIME_TYPES"
+    fi
+    read -ra MIME_TYPE_LIST <<< "$(printf '%s\n' $MIME_TYPES | awk 'NF && !seen[$0]++')"
+    if [ ${#MIME_TYPE_LIST[@]} -gt 0 ]; then
+        xdg-mime default mpv.desktop "${MIME_TYPE_LIST[@]}"
+    fi
+else
+    echo "Warning: xdg-mime not found; xdg-mime default call skipped."
+fi
+
+if [ -f "$APPLICATIONS_DIR/mpv.desktop" ] && [ -f "$HOME/.config/mimeapps.list" ] && command -v python3 >/dev/null 2>&1; then
+    python3 - "$HOME/.config/mimeapps.list" <<'PY'
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+lines = path.read_text().splitlines(keepends=True)
+section = None
+for index, line in enumerate(lines):
+    if "mpv-single.desktop" in line:
+        line = line.replace("mpv-single.desktop", "mpv.desktop")
+        lines[index] = line
+    stripped = line.strip()
+    if stripped.startswith("["):
+        section = stripped
+        continue
+    if section == "[Default Applications]" and line.lstrip().startswith(("audio/", "video/")) and "=" in line:
+        mime = line.split("=", 1)[0]
+        lines[index] = "{}=mpv.desktop\n".format(mime)
+path.write_text("".join(lines))
+PY
+fi
+
 # Verify all expected files are present
 echo ""
 echo "Verifying installation..."
@@ -62,6 +115,9 @@ done
 for f in mpv.conf input.conf script-opts/modernz.conf script-opts/thumbfast.conf script-opts/pip_lite.conf; do
     [ -f "$MPV_DIR/$f" ] || MISSING+=("Missing config: $f")
 done
+
+[ -x "$BIN_DIR/mpv-single" ] || MISSING+=("Missing launcher: ~/.local/bin/mpv-single")
+[ -f "$APPLICATIONS_DIR/mpv.desktop" ] || MISSING+=("Missing desktop entry: ~/.local/share/applications/mpv.desktop")
 
 if [ ${#MISSING[@]} -gt 0 ]; then
     echo "Warning: some files are missing:"
@@ -88,6 +144,9 @@ echo "  f         Fullscreen"
 echo "  a         Audio track"
 echo "  j         Subtitle"
 echo "  F1        File browser"
-echo "  Ctrl+p    Picture-in-Picture"
+echo "  Ctrl+p    Playlist"
+echo "  Alt+p     Picture-in-Picture"
 echo "  e         Smart seek"
+echo ""
+echo "File manager media opens in one mpv window via mpv-single."
 echo ""

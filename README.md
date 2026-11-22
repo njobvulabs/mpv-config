@@ -96,7 +96,8 @@ rm -rf /tmp/mpv-config
 |-----|--------|
 | F1 | File browser |
 | Shift+o | Playlist manager |
-| Ctrl+p | Picture-in-Picture toggle |
+| Ctrl+p | Playlist toggle (VLC-style) |
+| Alt+p | Picture-in-Picture toggle |
 | e | Smart seek (evafast) |
 | w | Toggle persistent progress bar |
 
@@ -132,9 +133,15 @@ rm -rf /tmp/mpv-config
 
 - `mpv.conf` — Main config
 - `input.conf` — Keybindings
+- `bin/mpv-single` — Single-window launcher installed to `~/.local/bin/mpv-single`
+- `mpv.desktop` — Local mpv desktop-entry override installed to `~/.local/share/applications/mpv.desktop`; keeps the normal mpv icon/app name while using `mpv-single`
 - `script-opts/modernz.conf` — ModernZ OSC settings (compact layout, teal accent)
 - `script-opts/thumbfast.conf` — Thumbnail settings
 - `script-opts/pip_lite.conf` — PiP settings
+
+## Single-Window Media Opening
+
+Clicking video or audio files in any file manager uses the normal `mpv.desktop` entry, overridden locally to launch `mpv-single`. If mpv is already running from `mpv-single`, the clicked media replaces the current file in the same window. If mpv is not running, one new window is started with IPC enabled.
 
 ---
 

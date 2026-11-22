@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=mpv Media Player
+GenericName=Multimedia player
+Comment=Play movies and songs
+TryExec=mpv-single
+Exec=mpv-single %U
+Icon=mpv
+Terminal=false
+StartupNotify=false
+Categories=AudioVideo;Audio;Video;Player;TV;
+MimeType=audio/x-vorbis+ogg;audio/ogg;audio/vorbis;audio/x-vorbis;audio/x-speex;audio/opus;audio/flac;audio/x-flac;audio/x-ms-asf;audio/x-ms-asx;audio/x-ms-wax;audio/x-ms-wma;audio/x-pn-windows-acm;audio/vnd.rn-realaudio;audio/x-pn-realaudio;audio/x-pn-realaudio-plugin;audio/x-real-audio;audio/x-realaudio;audio/mpeg;audio/mpg;audio/mp1;audio/mp2;audio/mp3;audio/x-mp1;audio/x-mp2;audio/x-mp3;audio/x-mpeg;audio/x-mpg;audio/aac;audio/m4a;audio/mp4;audio/x-m4a;audio/x-aac;audio/x-matroska;audio/webm;audio/3gpp;audio/3gpp2;audio/AMR;audio/AMR-WB;audio/mpegurl;audio/x-mpegurl;audio/scpls;audio/x-scpls;audio/dv;audio/x-aiff;audio/x-pn-aiff;audio/wav;audio/x-pn-au;audio/x-pn-wav;audio/x-wav;audio/x-adpcm;audio/ac3;audio/eac3;audio/vnd.dts;audio/vnd.dts.hd;audio/vnd.dolby.heaac.1;audio/vnd.dolby.heaac.2;audio/vnd.dolby.mlp;audio/basic;audio/midi;audio/x-ape;audio/x-gsm;audio/x-musepack;audio/x-tta;audio/x-wavpack;audio/x-shorten;audio/x-it;audio/x-mod;audio/x-s3m;audio/x-xm;video/x-ogm+ogg;video/ogg;video/x-ogm;video/x-theora+ogg;video/x-theora;video/x-ms-asf;video/x-ms-asf-plugin;video/x-ms-asx;video/x-ms-wm;video/x-ms-wmv;video/x-ms-wmx;video/x-ms-wvx;video/x-msvideo;video/divx;video/msvideo;video/vnd.divx;video/avi;video/x-avi;video/vnd.rn-realvideo;video/mp2t;video/mpeg;video/mpeg-system;video/x-mpeg;video/x-mpeg2;video/x-mpeg-system;video/mp4;video/mp4v-es;video/x-m4v;video/quicktime;video/x-matroska;video/webm;video/3gp;video/3gpp;video/3gpp2;video/vnd.mpegurl;video/dv;video/x-anim;video/x-nsv;video/fli;video/flv;video/x-flc;video/x-fli;video/x-flv;audio/aiff;audio/mpeg2;audio/mpeg3;audio/rn-mpeg;audio/musepack;audio/x-pn-windows-pcm;audio/x-pls;audio/amr-wb;audio/m3u;audio/vnd.wave;video/x-mpeg3;video/x-ms-afs;video/x-ms-wvxvideo;video/x-flic;video/mkv;video/vnd.avi;audio/x-msvideo;video/theora;audio/x-ogm-audio;video/x-shorten;
+X-KDE-Protocols=appending,file,ftp,http,https,mms,mpv,rtmp,rtmps,rtmpt,rtmpts,rtp,rtsp,rtsps,sftp,srt,srtp,webdav,webdavs
+StartupWMClass=mpv
+Keywords=mpv;media;player;video;audio;tv;
