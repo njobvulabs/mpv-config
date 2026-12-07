@@ -3268,8 +3268,9 @@ local function osc_init()
 
     -- equaliser button
     ne = new_element("equaliser", "button")
-    ne.content = "{\\fnDejaVu Sans\\fs16}EQ"
+    ne.content = "EQ"
     ne.enabled = user_opts.equaliser_button
+    ne.eventresponder["mbtn_left_up"] = function() mp.command("script-binding equalizer/menu") end
     bind_buttons("equaliser")
 
     -- track tooltip helper
