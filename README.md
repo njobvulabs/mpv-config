@@ -95,11 +95,15 @@ rm -rf /tmp/mpv-config
 | Key | Action |
 |-----|--------|
 | F1 | File browser |
-| Shift+o | Playlist manager |
-| Ctrl+p | Playlist toggle (VLC-style) |
+| Shift+o | Legacy playlist manager |
+| Ctrl+p | Playlist browser (keyboard and mouse) |
 | Alt+p | Picture-in-Picture toggle |
 | e | Smart seek (evafast) |
 | w | Toggle persistent progress bar |
+| Ctrl+e | Equalizer menu |
+| Shift+e | Next equalizer preset |
+| Ctrl+Shift+e | Previous equalizer preset |
+| 0-9 | Select equalizer preset while menu is open |
 
 ### Misc
 | Key | Action |
@@ -109,7 +113,7 @@ rm -rf /tmp/mpv-config
 
 ---
 
-## Installed Scripts (13)
+## Installed Scripts (15)
 
 | Script | Description |
 |--------|-------------|
@@ -120,12 +124,34 @@ rm -rf /tmp/mpv-config
 | sponsorblock_minimal.lua | Skip YouTube sponsors |
 | celebi.lua | Restore volume from last session |
 | file-browser.lua | In-player file browser |
-| playlistmanager.lua | Enhanced playlist manager |
+| playlistmanager.lua | Legacy enhanced playlist manager |
+| playlist_ui.lua | Visual playlist browser with keyboard and mouse navigation |
 | pip_lite.lua | Picture-in-Picture mode |
 | ytdlautoformat.lua | Auto yt-dlp format for domains |
 | boxtowide.lua | Auto aspect-ratio correction |
 | clipshot.lua | Screenshot to clipboard |
 | evafast.lua | Smart seeking with preview |
+| equalizer.lua | 10-band equalizer with an on-screen mixer and VLC-style presets |
+
+---
+
+## Equalizer
+
+Press `Ctrl+e` to open the preset menu. Use `Shift+e` / `Ctrl+Shift+e` to cycle presets without opening the menu, or `0`-`9` while the menu is open.
+
+The menu shows a responsive two-column preset list, a highlighted active preset, and live 10-band response bars with frequency labels.
+
+Presets: Flat, Rock, Pop, Jazz, Classical, Dance, Bass, Treble, Vocal, Electronic.
+
+The selected preset is saved to `~/.config/mpv/equalizer-state.txt` and restored on the next launch.
+
+---
+
+## Playlist
+
+Press `Ctrl+p` to open the playlist browser. Use `↑`/`↓` to move, `PgUp`/`PgDn` to page, `Home`/`End` to jump, `Enter` or `→` to play, `Backspace`/`Delete` to remove, and `Esc` to close. The mouse wheel moves the selection, and clicking a row plays it. Clicking outside the panel closes the browser.
+
+The legacy playlist manager remains available on `Shift+o`.
 
 ---
 

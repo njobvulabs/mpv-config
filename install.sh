@@ -107,6 +107,7 @@ EXPECTED_SCRIPTS=(
     modernz.lua thumbfast.lua pause_indicator_lite.lua autoload.lua
     sponsorblock_minimal.lua celebi.lua file-browser.lua playlistmanager.lua
     pip_lite.lua ytdlautoformat.lua boxtowide.lua clipshot.lua evafast.lua
+    equalizer.lua playlist_ui.lua
 )
 for s in "${EXPECTED_SCRIPTS[@]}"; do
     [ -f "$MPV_DIR/scripts/$s" ] || MISSING+=("Missing script: scripts/$s")
@@ -128,7 +129,7 @@ if [ ${#MISSING[@]} -gt 0 ]; then
     exit 1
 fi
 
-echo "All 13 scripts present."
+echo "All ${#EXPECTED_SCRIPTS[@]} scripts present."
 echo ""
 echo "=== Installation Complete ==="
 echo ""
@@ -144,9 +145,12 @@ echo "  f         Fullscreen"
 echo "  a         Audio track"
 echo "  j         Subtitle"
 echo "  F1        File browser"
-echo "  Ctrl+p    Playlist"
+echo "  Ctrl+p    Playlist browser"
+echo "  Shift+o   Legacy playlist manager"
 echo "  Alt+p     Picture-in-Picture"
 echo "  e         Smart seek"
+echo "  Ctrl+e    Equalizer menu"
+echo "  Shift+e   Next equalizer preset"
 echo ""
 echo "File manager media opens in one mpv window via mpv-single."
 echo ""
