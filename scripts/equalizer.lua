@@ -221,7 +221,11 @@ local function preset_at(x, y, layout)
     local row_inset = math.floor(layout.unit * 0.1)
     local row_height = layout.row_h - math.floor(layout.unit * 0.2)
 
-    for index, name in ipairs(preset_order) do
+    -- iterate backwards so that later presets (e.g. Custom) are checked first,
+    -- preventing overlap with earlier presets (e.g. Dance) when clicking.
+    for i = #preset_order, 1, -1 do
+        local name = preset_order[i]
+        local index = i
         local rect_x, rect_y, rect_w = preset_rect(layout, index)
         local rect_top = rect_y + row_inset
 
