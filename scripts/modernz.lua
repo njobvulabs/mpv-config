@@ -2944,6 +2944,7 @@ layouts["modern-image"] = function ()
 
     -- left side
     if playlist_button then left_side_button("playlist", 25, 250, nil, osc_styles.control_3) end
+    if user_opts.equaliser_button then left_side_button("equaliser", 25, 250, nil, osc_styles.control_3) end
 
     if track_nextprev_buttons then
         left_side_button("playlist_prev", 60 - (playlist_button and 0 or 25), 250)
