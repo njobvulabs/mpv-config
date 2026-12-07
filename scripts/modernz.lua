@@ -2625,6 +2625,7 @@ layouts["compact"] = function ()
     right_side_button("sub_track", 500, user_opts.subtitles_button and state.sub_track_count > 0)
     right_side_button("audio_track", 600, user_opts.audio_tracks_button and state.audio_track_count > 0)
     right_side_button("playlist", 300, user_opts.playlist_button)
+    right_side_button("equaliser", 300, user_opts.equaliser_button)
     right_side_button("download", 800, state.is_url and user_opts.download_button)
     right_side_button("speed", 800, user_opts.speed_button, osc_styles.speed, 42)
 
