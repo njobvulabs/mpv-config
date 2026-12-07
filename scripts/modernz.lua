@@ -103,6 +103,7 @@ local user_opts = {
     volume_control_type = "linear",        -- volume scale type: "linear" or "logarithmic"
     volumebar_unmute_on_click = false,     -- unmute audio when adjusting volume slider with left click
     playlist_button = true,                -- show playlist button
+    equaliser_button = true,               -- show equaliser button on the bottom bar
     hide_empty_playlist_button = false,    -- hide playlist button when no playlist exists
     gray_empty_playlist_button = false,    -- gray out the playlist button when no playlist exists
 
@@ -2279,6 +2280,7 @@ layouts["default"] = function ()
     end
 
     if playlist_button then left_side_button("playlist", 550) end
+    if user_opts.equaliser_button then left_side_button("equaliser", 550) end
     if audio_track and user_opts.audio_tracks_button then left_side_button("audio_track", 650) end
     if subtitle_track and user_opts.subtitles_button then left_side_button("sub_track", 750) end
 
@@ -3261,6 +3263,12 @@ local function osc_init()
     ne.tooltipF = function() return have_pl and locale.playlist .. " [" .. pl_pos .. "/" .. pl_count .. "]" or locale.playlist .. " / " .. locale.menu end
     ne.nothingavailable = locale.no_playlist
     bind_buttons("playlist")
+
+    -- equaliser button
+    ne = new_element("equaliser", "button")
+    ne.content = "EQ"
+    ne.enabled = user_opts.equaliser_button
+    bind_buttons("equaliser")
 
     -- track tooltip helper
     local function track_tooltip(label, track_type, id_prop, count)
