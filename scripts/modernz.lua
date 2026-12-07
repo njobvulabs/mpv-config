@@ -3266,7 +3266,7 @@ local function osc_init()
 
     -- equaliser button
     ne = new_element("equaliser", "button")
-    ne.content = "EQ"
+    ne.content = "{\\fnDejaVu Sans\\fs16}EQ"
     ne.enabled = user_opts.equaliser_button
     bind_buttons("equaliser")
 
