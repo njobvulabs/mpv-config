@@ -204,8 +204,9 @@ local function build_layout()
 end
 
 local function preset_rect(layout, index)
-    local col = index <= 5 and 0 or 1
-    local row = (index - 1) % 5
+    local num_cols = 5
+    local col = (index - 1) % num_cols
+    local row = math.floor((index - 1) / num_cols)
     return layout.x + layout.pad + col * (layout.col_w + layout.gap),
            layout.rows_y + row * layout.row_h,
            layout.col_w,
@@ -293,8 +294,9 @@ local function panel_events(layout)
         end
     end
 
-    local selected_col = selected_index <= 5 and 0 or 1
-    local selected_row = (selected_index - 1) % 5
+    local num_cols = 5
+    local selected_col = (selected_index - 1) % num_cols
+    local selected_row = math.floor((selected_index - 1) / num_cols)
     local highlight_x = layout.x + layout.pad + selected_col * (layout.col_w + layout.gap)
     local highlight_y = layout.rows_y + selected_row * layout.row_h + math.floor(layout.unit * 0.1)
 
