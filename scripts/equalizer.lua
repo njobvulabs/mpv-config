@@ -17,6 +17,7 @@ local presets = {
 local preset_order = {
     "Flat", "Rock", "Pop", "Jazz", "Classical",
     "Dance", "Bass", "Treble", "Vocal", "Electronic",
+    "Custom",
 }
 
 local colors = {
@@ -63,6 +64,30 @@ local function load_state()
     if name and presets[name] then
         current_preset = name
     end
+end
+
+local function load_custom_preset()
+    local f = io.open(CUSTOM_PRESET_PATH, "r")
+    if not f then return nil end
+    local line = f:read("*line")
+    f:close()
+    if not line then return nil end
+    local t = {}
+    for num in line:gmatch("[-%d%.]+") do
+        table.insert(t, tonumber(num))
+    end
+    if #t == 10 then return t else return nil end
+end
+
+local function save_custom_preset(preset)
+    local f = io.open(CUSTOM_PRESET_PATH, "w")
+    if not f then return false end
+    for i, v in ipairs(preset) do
+        f:write(v)
+        if i < #preset then f:write(" ") end
+    end
+    f:close()
+    return true
 end
 
 local function build_filter(gains)
@@ -464,6 +489,18 @@ local function show_toast(name)
 end
 
 local function apply_preset(name, quiet)
+    if name == "Custom" then
+        local preset = load_custom_preset()
+        if preset then
+            set_preset(preset)
+        else
+            mp.osd_message("No custom preset file", 1500)
+        end
+        if menu_visible then render_menu() end
+        if not quiet then show_toast(name) end
+        return
+    end
+
     if not presets[name] then
         return
     end
@@ -563,6 +600,27 @@ load_state()
 mp.add_key_binding(nil, "menu", toggle_menu)
 mp.add_key_binding(nil, "next", function() cycle_preset(1) end)
 mp.add_key_binding(nil, "prev", function() cycle_preset(-1) end)
+
+mp.add_key_binding(nil, "save-custom-preset", function()
+    local preset = load_custom_preset()
+    if preset then
+        save_custom_preset(preset)
+        set_preset(preset)
+        mp.osd_message("Custom preset saved", 1500)
+    else
+        mp.osd_message("Failed to save custom preset", 1500)
+    end
+end, {repeatable=false})
+
+mp.add_key_binding(nil, "load-custom-preset", function()
+    local preset = load_custom_preset()
+    if preset then
+        set_preset(preset)
+        mp.osd_message("Custom preset loaded", 1500)
+    else
+        mp.osd_message("No custom preset file", 1500)
+    end
+end, {repeatable=false})
 
 for index = 0, #preset_order - 1 do
     local preset_name = preset_order[index + 1]
