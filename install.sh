@@ -112,7 +112,7 @@ for s in "${EXPECTED_SCRIPTS[@]}"; do
     [ -f "$MPV_DIR/scripts/$s" ] || MISSING+=("Missing script: scripts/$s")
 done
 
-for f in mpv.conf input.conf script-opts/modernz.conf script-opts/thumbfast.conf script-opts/pip_lite.conf; do
+for f in mpv.conf input.conf script-opts/modernz.conf script-opts/thumbfast.conf script-opts/pip_lite.conf script-opts/celebi.conf; do
     [ -f "$MPV_DIR/$f" ] || MISSING+=("Missing config: $f")
 done
 

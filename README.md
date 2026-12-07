@@ -118,7 +118,7 @@ rm -rf /tmp/mpv-config
 | pause_indicator_lite.lua | Pause indicator |
 | autoload.lua | Auto-queue next episode from folder |
 | sponsorblock_minimal.lua | Skip YouTube sponsors |
-| celebi.lua | Restore volume/subtitle from last session |
+| celebi.lua | Restore volume from last session |
 | file-browser.lua | In-player file browser |
 | playlistmanager.lua | Enhanced playlist manager |
 | pip_lite.lua | Picture-in-Picture mode |
@@ -138,6 +138,7 @@ rm -rf /tmp/mpv-config
 - `script-opts/modernz.conf` — ModernZ OSC settings (compact layout, teal accent)
 - `script-opts/thumbfast.conf` — Thumbnail settings
 - `script-opts/pip_lite.conf` — PiP settings
+- `script-opts/celebi.conf` — Persistent volume state
 
 ## Single-Window Media Opening
 
