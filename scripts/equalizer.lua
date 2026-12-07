@@ -15,9 +15,8 @@ local presets = {
 }
 
 local preset_order = {
-    "Flat", "Rock", "Pop", "Jazz", "Classical",
+    "Custom", "Flat", "Rock", "Pop", "Jazz", "Classical",
     "Dance", "Bass", "Treble", "Vocal", "Electronic",
-    "Custom",
 }
 
 local colors = {
