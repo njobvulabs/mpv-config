@@ -104,6 +104,9 @@ rm -rf /tmp/mpv-config
 | Shift+e | Next equalizer preset |
 | Ctrl+Shift+e | Previous equalizer preset |
 | 0-9 | Select equalizer preset while menu is open |
+| Ctrl+t | Aspect ratio menu |
+| Alt+a | Next aspect ratio |
+| Ctrl+Alt+a | Previous aspect ratio |
 
 ### Misc
 | Key | Action |
@@ -113,7 +116,7 @@ rm -rf /tmp/mpv-config
 
 ---
 
-## Installed Scripts (15)
+## Installed Scripts (16)
 
 | Script | Description |
 |--------|-------------|
@@ -132,6 +135,7 @@ rm -rf /tmp/mpv-config
 | clipshot.lua | Screenshot to clipboard |
 | evafast.lua | Smart seeking with preview |
 | equalizer.lua | 10-band equalizer with an on-screen mixer and VLC-style presets |
+| aspect_ratio.lua | VLC-style aspect-ratio menu and preset cycling |
 
 ---
 
@@ -144,6 +148,16 @@ The menu shows a responsive two-column preset list, a highlighted active preset,
 Presets: Flat, Rock, Pop, Jazz, Classical, Dance, Bass, Treble, Vocal, Electronic.
 
 The selected preset is saved to `~/.config/mpv/equalizer-state.txt` and restored on the next launch.
+
+---
+
+## Aspect Ratio
+
+Press `Ctrl+t` to open the aspect-ratio menu, `Alt+a` to cycle to the next preset, or `Ctrl+Alt+a` to cycle backwards. The ModernZ `AR` button opens the menu and its tooltip shows the active ratio; right-clicking the button cycles to the next preset.
+
+Presets: Default, 1:1, 4:3, 16:9, 16:10, 2.21:1, 2.35:1, 2.39:1, 5:4.
+
+The override applies to the current file only and is not saved in watch-later. Opening another file, or reopening the same file, returns to the source/default aspect ratio.
 
 ---
 

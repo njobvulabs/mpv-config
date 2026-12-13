@@ -104,6 +104,7 @@ local user_opts = {
     volumebar_unmute_on_click = false,     -- unmute audio when adjusting volume slider with left click
     playlist_button = true,                -- show playlist button
     equaliser_button = true,               -- show equaliser button on the bottom bar
+    aspect_button = true,                  -- show aspect ratio button on the bottom bar
     hide_empty_playlist_button = false,    -- hide playlist button when no playlist exists
     gray_empty_playlist_button = false,    -- gray out the playlist button when no playlist exists
 
@@ -236,6 +237,10 @@ local user_opts = {
     -- playlist button mouse actions
     playlist_mbtn_left_command = "script-binding select/select-playlist",
     playlist_mbtn_right_command = "script-binding select/menu",
+
+    -- aspect ratio button mouse actions
+    aspect_mbtn_left_command = "script-binding aspect_ratio/toggle",
+    aspect_mbtn_right_command = "script-binding aspect_ratio/next",
 
     -- volume mouse actions
     vol_ctrl_mbtn_left_command = "no-osd cycle mute",
@@ -2281,6 +2286,7 @@ layouts["default"] = function ()
 
     if playlist_button then left_side_button("playlist", 550) end
     if user_opts.equaliser_button then left_side_button("equaliser", 550) end
+    if user_opts.aspect_button then left_side_button("aspect", 550) end
     if audio_track and user_opts.audio_tracks_button then left_side_button("audio_track", 650) end
     if subtitle_track and user_opts.subtitles_button then left_side_button("sub_track", 750) end
 
@@ -2626,6 +2632,7 @@ layouts["compact"] = function ()
     right_side_button("audio_track", 600, user_opts.audio_tracks_button and state.audio_track_count > 0)
     right_side_button("playlist", 300, user_opts.playlist_button)
     right_side_button("equaliser", 300, user_opts.equaliser_button)
+    right_side_button("aspect", 300, user_opts.aspect_button)
     right_side_button("download", 800, state.is_url and user_opts.download_button)
     right_side_button("speed", 800, user_opts.speed_button, osc_styles.speed, 42)
 
@@ -2801,6 +2808,7 @@ layouts["mini"] = function ()
     right_side_button("sub_track", 400, user_opts.subtitles_button and state.sub_track_count > 0)
     right_side_button("audio_track", 500, user_opts.audio_tracks_button and state.audio_track_count > 0)
     right_side_button("playlist", 600, user_opts.playlist_button)
+    right_side_button("aspect", 650, user_opts.aspect_button)
     right_side_button("download", 700, state.is_url and user_opts.download_button)
     right_side_button("speed", 700, user_opts.speed_button, osc_styles.speed, 42)
 
@@ -3272,6 +3280,19 @@ local function osc_init()
     ne.enabled = user_opts.equaliser_button
     ne.eventresponder["mbtn_left_up"] = function() mp.command("script-binding equalizer/menu") end
     bind_buttons("equaliser")
+
+    -- aspect ratio button
+    ne = new_element("aspect", "button")
+    ne.content = "AR"
+    ne.enabled = user_opts.aspect_button
+    ne.tooltipF = function()
+        local label = mp.get_property("user-data/aspect-ratio/label")
+        if label and label ~= "" then
+            return "Aspect ratio - " .. label
+        end
+        return "Aspect ratio"
+    end
+    bind_buttons("aspect")
 
     -- track tooltip helper
     local function track_tooltip(label, track_type, id_prop, count)

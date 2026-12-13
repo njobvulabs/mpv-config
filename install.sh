@@ -107,7 +107,7 @@ EXPECTED_SCRIPTS=(
     modernz.lua thumbfast.lua pause_indicator_lite.lua autoload.lua
     sponsorblock_minimal.lua celebi.lua file-browser.lua playlistmanager.lua
     pip_lite.lua ytdlautoformat.lua boxtowide.lua clipshot.lua evafast.lua
-    equalizer.lua playlist_ui.lua
+    equalizer.lua playlist_ui.lua aspect_ratio.lua
 )
 for s in "${EXPECTED_SCRIPTS[@]}"; do
     [ -f "$MPV_DIR/scripts/$s" ] || MISSING+=("Missing script: scripts/$s")
@@ -151,6 +151,8 @@ echo "  Alt+p     Picture-in-Picture"
 echo "  e         Smart seek"
 echo "  Ctrl+e    Equalizer menu"
 echo "  Shift+e   Next equalizer preset"
+echo "  Ctrl+t    Aspect ratio menu"
+echo "  Alt+a     Next aspect ratio"
 echo ""
 echo "File manager media opens in one mpv window via mpv-single."
 echo ""
